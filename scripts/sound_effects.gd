@@ -4,9 +4,9 @@ var ball_burst = preload("res://sounds/BallBurst.wav")
 var ball_burst2 = preload("res://sounds/BallBurst2.wav")
 
 func _ready() -> void:
-    volume_db = -6
+    volume_db = -12
     max_polyphony = 16
 
 func play_ball_burst() -> void:
-    stream = ball_burst2
+    stream = ball_burst
     play()

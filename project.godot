@@ -8,17 +8,21 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="mouse-game"
 run/main_scene="uid://c7jus7yiaflfi"
-config/features=PackedStringArray("4.5", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 GameManager="*res://scripts/game_manager.gd"
-flowerwall_crt="*res://addons/flowerwall_postprocess/scenes/flowerwall_pp.tscn"
+flowerwall_crt="*uid://cc1fomjf362h5"
 BeatManager="*res://scripts/beat_manager.gd"
 SoundEffects="*res://scripts/sound_effects.gd"
 

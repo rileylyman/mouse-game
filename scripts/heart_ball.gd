@@ -109,10 +109,10 @@ func die() -> void:
         GameManager.camera_shake_oneshot()
     else:
         GameManager.camera_shake_lite_oneshot()
-    SoundEffects.play_ball_burst()
     $Particles.emitting = true
-    SoundEffects.play_ball_burst()
     set_collision_layer_value(1, false)
+    await get_tree().create_timer(0.05).timeout
+    SoundEffects.play_ball_burst()
 
     await get_tree().create_timer(1.0).timeout
     queue_free()

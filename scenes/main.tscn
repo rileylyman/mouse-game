@@ -1,15 +1,15 @@
-[gd_scene load_steps=20 format=3 uid="uid://c7jus7yiaflfi"]
+[gd_scene format=3 uid="uid://c7jus7yiaflfi"]
 
 [ext_resource type="Texture2D" uid="uid://b8wbxhhnx15v8" path="res://art/bg.png" id="1_85g3d"]
 [ext_resource type="AudioStream" uid="uid://bicyxkqh27c4u" path="res://sounds/DONTTOUCHANYTHING instrumental.wav" id="1_o6xl0"]
 [ext_resource type="AudioStream" uid="uid://cnx368ex20xq" path="res://sounds/TextBlips.wav" id="2_85g3d"]
 [ext_resource type="Script" uid="uid://dc7q4veqao0fi" path="res://scripts/laser_effects.gd" id="3_choun"]
-[ext_resource type="Script" uid="uid://cwkgm2x7ggbg8" path="res://scripts/shake_ap.gd" id="4_ya4ey"]
+[ext_resource type="Script" path="res://scripts/shake_ap.gd" id="4_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://dfcpgjcluxjmc" path="res://scenes/paddle.tscn" id="6_tipki"]
-[ext_resource type="Script" uid="uid://ckrlspdcka0t1" path="res://scripts/heart_proj_cont.gd" id="7_85g3d"]
+[ext_resource type="Script" path="res://scripts/heart_proj_cont.gd" id="7_85g3d"]
 [ext_resource type="PackedScene" uid="uid://dkexfesly1wva" path="res://scenes/heart.tscn" id="7_tipki"]
 [ext_resource type="Script" uid="uid://5117g2rusoxu" path="res://scripts/enemy_spawner.gd" id="8_tipki"]
-[ext_resource type="Script" uid="uid://bca6flvmoa8wn" path="res://scripts/stats_panel.gd" id="10_choun"]
+[ext_resource type="Script" path="res://scripts/stats_panel.gd" id="10_choun"]
 [ext_resource type="FontFile" uid="uid://nkr31e0sr1sc" path="res://Pixelpurl-0vBPP.ttf" id="11_ya4ey"]
 
 [sub_resource type="Animation" id="Animation_ya4ey"]
@@ -122,49 +122,47 @@ font_size = 64
 font = ExtResource("11_ya4ey")
 font_size = 64
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="Node2D" unique_id=1282741770]
 
-[node name="Bg" type="Sprite2D" parent="."]
+[node name="Bg" type="Sprite2D" parent="." unique_id=1851966825]
 position = Vector2(575.1111, 324.5)
 scale = Vector2(5.333, 5.333)
 texture = ExtResource("1_85g3d")
 
-[node name="BgMusic" type="AudioStreamPlayer" parent="."]
+[node name="BgMusic" type="AudioStreamPlayer" parent="." unique_id=364110779]
 stream = ExtResource("1_o6xl0")
 
-[node name="TextBlips" type="AudioStreamPlayer" parent="."]
+[node name="TextBlips" type="AudioStreamPlayer" parent="." unique_id=28637152]
 unique_name_in_owner = true
 stream = ExtResource("2_85g3d")
 
-[node name="LaserEffects" type="AudioStreamPlayer" parent="."]
+[node name="LaserEffects" type="AudioStreamPlayer" parent="." unique_id=809878168]
 unique_name_in_owner = true
 script = ExtResource("3_choun")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=192922798]
 position = Vector2(576, 324)
 zoom = Vector2(0.75, 0.75)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera2D"]
-libraries = {
-&"": SubResource("AnimationLibrary_eb6dy")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera2D" unique_id=1478605963]
+libraries/ = SubResource("AnimationLibrary_eb6dy")
 script = ExtResource("4_ya4ey")
 
-[node name="Paddle" parent="." instance=ExtResource("6_tipki")]
+[node name="Paddle" parent="." unique_id=2002283326 instance=ExtResource("6_tipki")]
 unique_name_in_owner = true
 
-[node name="HeartProjectileContainer" type="Node2D" parent="."]
+[node name="HeartProjectileContainer" type="Node2D" parent="." unique_id=1475219943]
 unique_name_in_owner = true
 script = ExtResource("7_85g3d")
 
-[node name="Heart" parent="." instance=ExtResource("7_tipki")]
+[node name="Heart" parent="." unique_id=1084558573 instance=ExtResource("7_tipki")]
 unique_name_in_owner = true
 position = Vector2(576.00006, 324.00003)
 
-[node name="EnemySpawner" type="Node2D" parent="."]
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=1499668667]
 script = ExtResource("8_tipki")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=1249853251]
 custom_minimum_size = Vector2(100, 100)
 offset_left = 1052.0
 offset_top = -91.0
@@ -173,7 +171,7 @@ offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
 script = ExtResource("10_choun")
 
-[node name="BeatLabel" type="Label" parent="Panel"]
+[node name="BeatLabel" type="Label" parent="Panel" unique_id=429940822]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = -60.0
@@ -186,7 +184,7 @@ horizontal_alignment = 1
 autowrap_mode = 3
 uppercase = true
 
-[node name="StatsLabel" type="Label" parent="Panel"]
+[node name="StatsLabel" type="Label" parent="Panel" unique_id=194889440]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = -60.0
@@ -200,7 +198,7 @@ horizontal_alignment = 1
 autowrap_mode = 3
 uppercase = true
 
-[node name="SpeechBubble" type="Label" parent="."]
+[node name="SpeechBubble" type="Label" parent="." unique_id=1868137249]
 unique_name_in_owner = true
 offset_left = 114.0
 offset_top = 475.0
